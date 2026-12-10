@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hospoda – na čepu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1b12'/%3E%3Cpath d='M18 18h22v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z' fill='%23e8a02a'/%3E%3Cpath d='M40 24h5a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-5' fill='none' stroke='%23e8a02a' stroke-width='4'/%3E%3Cpath d='M16 18c2-6 26-6 26 0z' fill='%23fff6e4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--drevo:#4a2e1c;--tmave:#2a1b12;--ram:#2f1d12;--tabule:#1f2a24;--krida:#f4f0e6;--zlata:#e8a02a;--svetla:#fff6e4;--popis:#c9b490;--panel:#3a2618}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--drevo);color:var(--krida);font-family:Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:var(--zlata)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;padding:16px;min-height:100vh;max-width:1400px;margin:0 auto}
+@media (max-width:820px){.app{grid-template-columns:1fr;padding:12px;gap:12px}.prehravac{order:-1}}
+
+/* Tabule */
+.tabule{background:var(--tabule);border:8px solid var(--ram);border-radius:8px;box-shadow:inset 0 0 70px rgba(0,0,0,.6);padding:26px 20px 16px;font-family:Caveat,cursive;display:flex;flex-direction:column;gap:4px;align-self:start}
+.tabule .nad{margin:0;text-align:center;font-size:21px;color:var(--zlata)}
+.tabule h1{margin:0;text-align:center;font-size:44px;line-height:1;letter-spacing:2px;font-weight:700;text-shadow:0 0 2px rgba(255,255,255,.35)}
+.tabule .cara{height:2px;background:var(--krida);opacity:.5;margin:6px 30px 10px;border-radius:2px}
+.dily{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dil{display:flex;align-items:baseline;gap:8px;min-height:42px;font-size:25px;width:100%;background:none;border:0;color:var(--krida);padding:2px 4px;text-align:left;border-radius:6px}
+.dil:hover,.dil:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.dil .tecky{flex:1;border-bottom:2px dotted rgba(244,240,230,.35);transform:translateY(-6px);min-width:12px}
+.dil .jmeno{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.dil .znacka{white-space:nowrap}
+@media (max-width:480px){.dil{font-size:22px}.dil .jmeno{max-width:none;flex-shrink:1}.dil.ted .znacka{font-size:19px}}
+.dil.dopito{color:rgba(244,240,230,.55)}
+.dil.ted .jmeno{font-weight:700;color:var(--svetla);border:2px solid var(--zlata);border-radius:40% 55% 45% 60%;padding:0 10px}
+.dil.ted .znacka{font-weight:700;color:var(--zlata)}
+.tabule .podpis{margin:12px 0 0;text-align:right;font-size:22px;color:#d8d3c6}
+.prazdno{font-size:24px;text-align:center;color:#d8d3c6;padding:20px 0}
+
+/* Přehrávač */
+.prehravac{background:var(--tmave);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0;align-self:start}
+.obraz{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0e0a07;border:1px solid var(--drevo)}
+.obraz iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.obraz .klid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#a8957a;font-size:15px}
+.titul{display:flex;flex-direction:column;gap:2px}
+.titul h2{margin:0;font-family:'Alfa Slab One',serif;font-weight:400;font-size:30px;color:var(--svetla);line-height:1.15}
+.titul span{font-size:14px;color:var(--popis)}
+.ovladani{display:flex;align-items:center;justify-content:center;gap:18px}
+.kulate{width:56px;height:56px;border:none;border-radius:28px;background:transparent;color:#f3e9d6;display:flex;align-items:center;justify-content:center}
+.kulate:hover{background:var(--panel)}
+.kulate.hlavni{width:auto;padding:0 22px;height:56px;background:var(--zlata);color:var(--tmave);font-weight:700;gap:8px}
+.kulate.hlavni:hover{background:#f6c25a}
+.kulate:disabled{opacity:.35;cursor:default;background:transparent}
+.volby{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.volba{min-height:62px;border:2px solid transparent;border-radius:12px;background:var(--panel);color:var(--svetla);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none}
+.volba small{font-size:12px;font-weight:400;color:var(--popis)}
+.volba.zap{border-color:var(--zlata)}.volba.zap small{color:var(--zlata)}
+.rada{background:var(--tabule);border-radius:12px;padding:12px 16px;font-family:Caveat,cursive;font-size:20px;line-height:1.25;color:var(--krida)}
+.rada b{color:var(--zlata);font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <section class="tabule" aria-label="Seznam dílů">
+    <p class="nad">Dnes na čepu</p>
+    <h1>JÍDELNÍ LÍSTEK</h1>
+    <div class="cara"></div>
+    <ul class="dily" id="dily"></ul>
+    <p class="podpis">Kuchař Kachna</p>
+  </section>
+
+  <section class="prehravac" aria-label="Přehrávač">
+    <div class="obraz" id="obraz">
+      <div class="klid" id="klid">Vyber si díl na tabuli.</div>
+    </div>
+    <div class="titul">
+      <h2 id="nazev">Hospoda</h2>
+      <span id="podnazev">Vyber díl</span>
+    </div>
+    <div class="ovladani">
+      <button class="kulate" id="predchozi" type="button" aria-label="Předchozí díl" title="Předchozí díl">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20L9 12l10-8z"/><path d="M5 19V5"/></svg>
+      </button>
+      <button class="kulate hlavni" id="dalsi" type="button" title="Označit jako dopito a pustit další díl">
+        ✓ Dopito, další
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></svg>
+      </button>
+    </div>
+    <div class="volby">
+      <button class="volba" id="dokola" type="button">Dokola<small id="dokolaStav">zapnuto</small></button>
+      <a class="volba" id="naDisku" href="#" target="_blank" rel="noopener">Otevřít na Disku<small>když tady video nejede</small></a>
+    </div>
+    <div class="rada" id="rada">
+      Video hraje přehrávač Google Disku. Celá obrazovka je jeho tlačítkem vpravo dole ve videu.
+      Když místo videa vidíš „Přihlaste se“ nebo „Nemáte přístup“, přihlas se v tomhle prohlížeči ke Googlu <b>účtem, kde máš Hospodu</b>, a obnov stránku.
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ===== SEZNAM DÍLŮ (soukromá složka „Hospoda“ na Google Disku) =====
+// Soubory jsou soukromé: bez přihlášení k účtu majitele je nikdo nepustí.
+const DILY = [
+  {"id": "19UQy0lNlWXZUILM0qGKYfAhFKroln4TB", "soubor": "hospoda.ep01.zavet.dvb.xvid-Velos.avi"},
+  {"id": "1da8V18uHHftoK2E0eN55nL3ray932a_F", "soubor": "hospoda.ep02.kuchar.dvb.xvid-Velos.avi"},
+  {"id": "1g663tbKhANwhmiqDwWdB414X6Umqo4Fc", "soubor": "hospoda.ep03.flamendr.dvb.xvid-Velos.avi"},
+  {"id": "11QWjSQG0pmRrBV1uqNZ6zUSdNzo8K63S", "soubor": "hospoda.ep04.nalez.dvb.xvid-Velos.avi"},
+  {"id": "1NAu7nMYMP7mAG0Vnp575LOdivDoFEcCn", "soubor": "hospoda.ep05.forbes.dvb.xvid-Velos.avi"},
+  {"id": "124Srt-0GXjDKgb9YOkGu8NIttKSqPybj", "soubor": "hospoda.ep06.casanova.dvb.xvid-Velos.avi"},
+  {"id": "1E_onts4u3isHCTR3eFt5cKAO_ZLxCVjR", "soubor": "hospoda.ep07.koncert.dvb.xvid-Velos.avi"},
+  {"id": "1a0_mLKc3C7LvNijfl8nEjOH3Iv0jj-0U", "soubor": "hospoda.ep08.sejdrista.dvb.xvid-Velos.avi"},
+  {"id": "1RIk3QWn2YKGaTUAP5br05Owsky3DoLaH", "soubor": "hospoda.ep09.vetrelci.dvb.xvid-Velos.avi"},
+  {"id": "1STBNuWdXq_yZmv6JvEgcDkV5usB3-5VU", "soubor": "hospoda.ep10.zaloha.na.palmare.dvb.xvid-Velos.avi"},
+  {"id": "11R2PHksIbu5bzUrBD0MKv_NMLMbNA94W", "soubor": "hospoda.ep11.zaskolaci.dvb.xvid-Velos.avi"},
+  {"id": "1fyIFD1jtHCzHd8caZKZwU9UVTVm3hp8z", "soubor": "hospoda.ep12.pichacky.dvb.xvid-Velos.avi"},
+  {"id": "1LbRziYK3fsSqZ-2v-aNclPlWPSFmJAas", "soubor": "hospoda.ep13.ruzicka.dvb.xvid-Velos.avi"},
+  {"id": "193LygXbqbZBFPGXMW4t7Rqgk-PAeD4OM", "soubor": "hospoda.ep14.obranci.dvb.xvid-Velos.avi"},
+  {"id": "1bd3oyZeV_TY0GMDnhWkPmtOTtS0zOlGv", "soubor": "hospoda.ep15.asketa.dvb.xvid-Velos.avi"},
+  {"id": "1zh_0rZIrWIjO-kCAswqDIX24FVAVrQB6", "soubor": "hospoda.ep16.reklama.dvb.xvid-Velos.avi"},
+  {"id": "1nRLaD0vRT3AcOvryuCzGhgm9FLVaJMdw", "soubor": "hospoda.ep17.stastne.a.vesele.dvb.xvid-Velos.avi"},
+  {"id": "1wr4e2KLedGTEa4AtKY_x9TkcObuAMd_E", "soubor": "hospoda.ep18.ucednik.dvb.xvid-Velos.avi"},
+  {"id": "1cFr52k3nS5zO-Y9Qd0hzUt6c7m-_g1BL", "soubor": "hospoda.ep19.bezdomovec.dvb.xvid-Velos.avi"},
+  {"id": "1bmZ-vu8KSvVqQw_uFa53tuYQhnbWD1l5", "soubor": "hospoda.ep20.stavka.dvb.xvid-Velos.avi"},
+  {"id": "12HhvaJt8OBInj4ykbNYSZoNpAPJLGIZj", "soubor": "hospoda.ep21.prvorodic.dvb.xvid-Velos.avi"},
+  {"id": "1GHW1efEbr9eLrFmDO2F3bDgctFhuFeQl", "soubor": "hospoda.ep22.fotbal.dvb.xvid-Velos.avi"},
+  {"id": "1mmkLnGlv3ALVcPbQGOntvIovJH6MORzd", "soubor": "hospoda.ep23.vynalezce.dvb.xvid-Velos.avi"},
+  {"id": "1P6s1g443pLxf3EbsyUHnlU4-e4VwUfP0", "soubor": "hospoda.ep24.bomba.dvb.xvid-Velos.avi"},
+  {"id": "1GMD31P42QvA8ty4gE0vO5bCz6-t9xl6X", "soubor": "hospoda.ep25.dluznik.dvb.xvid-Velos.avi"},
+  {"id": "18CxSEGVrhVRu5hZfi-JwvZueg4cqqH76", "soubor": "hospoda.ep26.schuze.dvb.xvid-Velos.avi"},
+  {"id": "1rfRFuzSBN4ZQtt5X45OKjNs-K2MqyKq6", "soubor": "hospoda.ep27.svacinka.dvb.xvid-Velos.avi"},
+  {"id": "1D0mvdo1e1zGatncnj5e1AYe9_Mi580_5", "soubor": "hospoda.ep28.nekuracky.den.dvb.xvid-Velos.avi"},
+  {"id": "1NCzFKemmmrYOXeqMjaifzFMwgjJBpsb2", "soubor": "hospoda.ep29.vestba.dvb.xvid-Velos.avi"},
+  {"id": "1GkCSRs6Kp1gi7erI45d2TtQF01joGmjF", "soubor": "hospoda.ep30.uraz.dvb.xvid-Velos.avi"},
+  {"id": "1ECn4q5QqVhgj6PQCJIDvmuMVvzncKe_f", "soubor": "hospoda.ep31.lecitel.dvb.xvid-Velos.avi"},
+  {"id": "1kwwJ1FNyfDlkoaV_Q2jEE9QcFA8Jo-Ql", "soubor": "hospoda.ep32.zaskok.dvb.xvid-Velos.avi"},
+  {"id": "1tsAeLjgDiqqOh82IVQgfpjheKpei5Bhq", "soubor": "hospoda.ep33.laska.je.laska.dvb.xvid-Velos.avi"},
+  {"id": "1N3KQNlA4cR2YfAZGG6arxYzTCr2gmuI5", "soubor": "hospoda.ep34.zlodej.dvb.xvid-Velos.avi"},
+  {"id": "1nvrJqmloBu8sovNdgE4X_Jg1HhdtBLhU", "soubor": "hospoda.ep35.hra.dvb.xvid-Velos.avi"},
+  {"id": "1ra5YXXfsvGmfjbpZRT7MycGgMXN391XZ", "soubor": "hospoda.ep36.umelec.dvb.xvid-Velos.avi"},
+  {"id": "1LXR5SGE81DWx3YdiNYiAxRd0_4BKVGiP", "soubor": "hospoda.ep37.for.dvb.xvid-Velos.avi"},
+  {"id": "1bz-aKjyvNGAB2JEOpP0oi1-AX_dMMpMA", "soubor": "hospoda.ep38.oslavenec.dvb.xvid-Velos.avi"},
+  {"id": "1kysL3Khm5OOROess0Pi_r4v2_2rB_t5f", "soubor": "hospoda.ep39.randevu.dvb.xvid-Velos.avi"},
+  {"id": "1fzmhASCyGW8HtIJeJgWaIeIqyt8m-Am0", "soubor": "hospoda.ep40.hazard.dvb.xvid-Velos.avi"},
+  {"id": "1nF2IPS509bRgShwkyxRh9BlmBUzFK3ME", "soubor": "hospoda.ep41.sprymar.dvb.xvid-Velos.avi"},
+  {"id": "1aPbnb_ytuirZbbJtXCTA_SviI_LSYDP5", "soubor": "hospoda.ep42.dedci.dvb.xvid-Velos.avi"},
+  {"id": "1-KpS2auYaOQC3INCkge0Xf6XyRCZk9Ke", "soubor": "hospoda.ep43.bludicky.dvb.xvid-Velos.avi"},
+  {"id": "1byEToAm_hr1CxmcZ2tzNN2v2MsVF_F7h", "soubor": "hospoda.ep44.zajezd.dvb.xvid-Velos.avi"},
+  {"id": "1S1e835Ud5O-c2VRj6G8FuF7PdZ-0Hf_M", "soubor": "hospoda.ep45.strycek.dvb.xvid-Velos.avi"},
+  {"id": "1PxyozSnuRc3kfAijFi1B0Zp--HEuJIKx", "soubor": "hospoda.ep46.kalamita.dvb.xvid-Velos.avi"},
+  {"id": "1nOxGbGpY7PJgMbuO_uL5fuCM6lOHXXXO", "soubor": "hospoda.ep47.klientka.dvb.xvid-Velos.avi"},
+  {"id": "1YQV7lPaj-GD2nbhS82w1fqg83O5sfNrl", "soubor": "hospoda.ep48.den.pote.dvb.xvid-Velos.avi"},
+  {"id": "1ftbtGX6aCTxJ-4OmFchxBTdJfMvHCRSm", "soubor": "hospoda.ep49.vyletnik.dvb.xvid-Velos.avi"},
+  {"id": "1MRo-k0SkifovknhNaftd8kKznuvtUlyM", "soubor": "hospoda.ep50.kukatko.dvb.xvid-Velos.avi"},
+  {"id": "1fW2f67Sck-Y4zrW7w-BpLxDGzrYi-RZ7", "soubor": "hospoda.ep51.veselka.dvb.xvid-Velos.avi"},
+  {"id": "1M_myutGE0dlU5gpt0EWQCbvPFkcTtXxG", "soubor": "hospoda.ep52.pes.dvb.xvid-Velos.avi"}
+];
+// ===== konec seznamu =====
+
+const HACKY = {zavet:"Závěť",kuchar:"Kuchař",flamendr:"Flamendr",nalez:"Nález"};
+
+function rozeber(d){
+  const m = d.soubor.match(/ep\.?\s*(\d+)[.\s_-]*([a-z0-9-]*)/i) || d.soubor.match(/(\d+)/);
+  const cislo = m ? parseInt(m[1],10) : 0;
+  let slug = (m && m[2]) ? m[2].toLowerCase() : "";
+  if (["dvb","xvid","avi","mp4","mkv"].includes(slug)) slug = "";
+  const jmeno = HACKY[slug] || (slug ? slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g," ") : "");
+  return {id:d.id, cislo, jmeno};
+}
+const seznam = DILY.map(rozeber).sort((a,b)=>a.cislo-b.cislo);
+
+const KLIC = "hospoda-web-v1";
+let stav = {ted:null, dopito:[], dokola:true};
+try { Object.assign(stav, JSON.parse(localStorage.getItem(KLIC) || "{}")); } catch(e){}
+function uloz(){ try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch(e){} }
+
+const $ = id => document.getElementById(id);
+const dvoj = n => (n < 10 ? "0" : "") + n;
+const popisek = d => "Díl " + dvoj(d.cislo) + (d.jmeno ? " – " + d.jmeno : "");
+const index = id => seznam.findIndex(d => d.id === id);
+
+function kresliTabuli(){
+  const ul = $("dily");
+  ul.textContent = "";
+  if (!seznam.length){
+    const p = document.createElement("li"); p.className = "prazdno";
+    p.textContent = "Zatím tu nic nečepujem."; ul.appendChild(p); return;
+  }
+  seznam.forEach(d => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dil";
+    const ted = d.id === stav.ted, dop = stav.dopito.includes(d.id);
+    if (ted) b.classList.add("ted"); else if (dop) b.classList.add("dopito");
+    const j = document.createElement("span"); j.className = "jmeno"; j.textContent = popisek(d);
+    const t = document.createElement("span"); t.className = "tecky";
+    const z = document.createElement("span"); z.className = "znacka";
+    z.textContent = ted ? "← teď čepujem" : (dop ? "✓ dopito" : "");
+    b.append(j, t, z);
+    if (ted) b.setAttribute("aria-current", "true");
+    b.addEventListener("click", () => { pust(d.id); if (matchMedia("(max-width:820px)").matches) window.scrollTo({top:0, behavior:"smooth"}); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+function pust(id){
+  const i = index(id); if (i < 0) return;
+  const d = seznam[i];
+  stav.ted = id; uloz();
+  const obraz = $("obraz");
+  obraz.textContent = "";
+  const f = document.createElement("iframe");
+  f.src = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/preview";
+  f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+  f.allowFullscreen = true;
+  f.title = popisek(d);
+  obraz.appendChild(f);
+  $("nazev").textContent = popisek(d);
+  const dalsi = dalsiIndex(i);
+  $("podnazev").textContent = "Hospoda · " + (dalsi >= 0 ? "další na řadě " + popisek(seznam[dalsi]) : "poslední díl");
+  $("naDisku").href = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view";
+  aktualizujTlacitka();
+  kresliTabuli();
+}
+
+function dalsiIndex(i){
+  if (i + 1 < seznam.length) return i + 1;
+  return stav.dokola && seznam.length ? 0 : -1;
+}
+
+function aktualizujTlacitka(){
+  const i = index(stav.ted);
+  $("predchozi").disabled = i <= 0 && !(stav.dokola && i === 0 && seznam.length > 1);
+  $("dalsi").disabled = i < 0 || dalsiIndex(i) < 0;
+  $("dokola").classList.toggle("zap", stav.dokola);
+  $("dokolaStav").textContent = stav.dokola ? "zapnuto" : "vypnuto";
+}
+
+$("dalsi").addEventListener("click", () => {
+  const i = index(stav.ted); if (i < 0) return;
+  if (!stav.dopito.includes(stav.ted)) stav.dopito.push(stav.ted);
+  const n = dalsiIndex(i);
+  if (n === 0) stav.dopito = [];           // nové kolo od začátku
+  if (n >= 0) pust(seznam[n].id); else { uloz(); kresliTabuli(); }
+});
+$("predchozi").addEventListener("click", () => {
+  const i = index(stav.ted);
+  if (i > 0) pust(seznam[i-1].id);
+  else if (i === 0 && stav.dokola) pust(seznam[seznam.length-1].id);
+});
+$("dokola").addEventListener("click", () => { stav.dokola = !stav.dokola; uloz(); aktualizujTlacitka();
+  const i = index(stav.ted);
+  if (i >= 0){ const n = dalsiIndex(i); $("podnazev").textContent = "Hospoda · " + (n >= 0 ? "další na řadě " + popisek(seznam[n]) : "poslední díl"); }
+});
+
+// Start: vrať se na rozkoukaný díl (bez automatického přehrání)
+stav.dopito = stav.dopito.filter(id => index(id) >= 0);
+if (stav.ted && index(stav.ted) >= 0) pust(stav.ted);
+else { stav.ted = null; kresliTabuli(); aktualizujTlacitka(); }
+</script>
+</body>
+</html>
